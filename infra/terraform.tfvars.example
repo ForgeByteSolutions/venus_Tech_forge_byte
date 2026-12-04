@@ -1,0 +1,19 @@
+aws_region     = "ap-south-1"
+project_name   = "venu-tech"
+environment    = "dev"
+namespace_name = "venu-dev.local"
+image_tag      = "dev-v1"
+
+# Step 1 apply: keep 0 while creating ECR repos, then push images and change both to 1
+postgres_desired_count = 0
+backend_desired_count  = 0
+
+# Container .env variables (injected directly into ECS Task Definitions)
+postgres_user          = "postgres"
+postgres_password      = "CHANGE_ME_STRONG_PG_PASSWORD"
+postgres_db            = "venu_tech_db"
+jwt_secret             = "CHANGE_ME_STRONG_JWT_SECRET_2026"
+jwt_refresh_secret     = "CHANGE_ME_STRONG_JWT_REFRESH_SECRET_2026"
+jwt_expires_in         = "1h"
+jwt_refresh_expires_in = "7d"
+frontend_url           = "*"
